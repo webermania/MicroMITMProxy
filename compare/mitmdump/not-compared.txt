@@ -1,0 +1,40 @@
+# Tests that are NOT part of the comparison with mitmdump. Every test not listed here is "traffic":
+# it checks what client and origin see, and that is the comparison.
+#
+# The list was written on 26 December 2026 before the first full run through mitmdump, so that the
+# result could not shape it. The tests about the certificate authority were added to "own" when they
+# were written.
+#
+# own   = this proxy's own command line, start, end or log format. Through the adapter these would
+#         measure the adapter (run.sh, jsonlog.py), not mitmproxy.
+# pin   = records behaviour that is a decision of this proxy and not a requirement on traffic.
+# soak  = the long runs, started separately (E2E_SOAK).
+own TestWorks_ReportsPortAndListensOnLoopbackOnly
+own TestWorks_PortFlag
+own TestPin_InvalidPortExitsWithCode1
+own TestWorks_Authority_CreatedWhenMissing
+own TestWorks_Authority_HalfPairRefused
+own TestWorks_Authority_KeyReadableByOthersIsReported
+own TestWorks_Authority_PairThatCannotWorkIsRefused
+own TestFinding_Edge_UpIsReportedOnlyWhenListening
+own TestWorks_ParentPid_ProxyEndsWhenTheParentIsGone
+own TestPin_ParentDoesNotReadOutput
+own TestPin_ParentIsGone
+own TestWorks_ParentDoesNotRead_TrafficGoesOnAndTheLossIsReported
+own TestWorks_Log_BodyLimitCutsTheLogOnly
+own TestFinding_Log_BodyCutAfterUnpackingOrInsideACharacter
+own TestFinding_Log_ABodyTheReaderCannotFollowIsReported
+own TestFinding_Log_RequestsWithoutResponsesDoNotPileUp
+own TestFinding_Log_RequestWithoutHostHeaderHasItsURL
+own TestWorks_Log_TunnelEntryForWhatIsNotRead
+own TestWorks_Log_InterimResponse
+own TestWorks_Log_OrderFollowsTheTraffic
+own TestWorks_Log_WSS_CompressedMessagesThatBuildOnEachOther
+own TestWorks_HTTP_LogEntries
+own TestFinding_CompressedBodyIsReadableInTheLog
+pin TestPin_ClientDoesNotTrustTheProxy
+pin TestPin_HTTP_OriginDown
+pin TestPin_HTTPS_NegotiatesHTTP11
+pin TestPin_HTTPS_LeafCertificate
+soak TestFinding_LongRun_NothingAccumulates
+soak TestFinding_Plain_OriginSilentForEver_ClientGone_IsReleasedInTheEnd
