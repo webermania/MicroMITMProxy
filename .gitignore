@@ -23,3 +23,15 @@ go.work.sum
 
 # env file
 .env
+
+# The built proxy
+/MicroMITMProxy
+/micromitmproxy
+
+# Build outputs: release binaries (scripts/build-release.sh) and the benchmark program
+/dist/
+/bench/bench
+
+# The certificate authority the proxy creates on first start, or your own. A private key does not belong in a repository.
+ca.crt
+ca.key
