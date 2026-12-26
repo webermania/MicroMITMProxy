@@ -1,0 +1,11 @@
+# Monthly pull requests for the pinned GitHub Actions and for the one module the tests use.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: monthly
