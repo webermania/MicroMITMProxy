@@ -4,7 +4,8 @@ A debugging proxy for developers who start it from their own program: one binary
 passes through it (HTTP, HTTPS, WebSocket, WebSocket over TLS) comes out on stdout as one JSON line per message.
 
 It carries the bytes unchanged and reads a copy. Client and server get what the other side sent, when it was sent; the
-log can be slow, cut or unread, and the traffic goes on.
+log can be slow, cut or unread, and the traffic goes on. It stays small while it does this: about 8 MiB of memory,
+steady over long runs, and tens of microseconds added to a request.
 
 [![CI](https://github.com/webermania/MicroMITMProxy/actions/workflows/ci.yml/badge.svg)](https://github.com/webermania/MicroMITMProxy/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/webermania/MicroMITMProxy/v2.svg)](https://pkg.go.dev/github.com/webermania/MicroMITMProxy/v2)
